@@ -1,0 +1,6 @@
+---
+description: Canonical agent instructions live in AGENTS.md
+alwaysApply: true
+---
+
+Follow the root `AGENTS.md`. It is the canonical agent guide for this repo. Read `docs/context.md` for current status, decisions, and open questions.

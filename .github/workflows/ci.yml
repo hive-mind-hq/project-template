@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect Node project
+        id: detect
+        run: |
+          if [ -f package.json ]; then
+            echo "node=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "node=false" >> "$GITHUB_OUTPUT"
+            echo "No package.json found; skipping Node lint/test/build."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.detect.outputs.node == 'true'
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        if: steps.detect.outputs.node == 'true'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f pnpm-lock.yaml ]; then
+            corepack enable && pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then
+            corepack enable && yarn install --frozen-lockfile
+          else
+            npm install
+          fi
+
+      - name: Lint, test, build (only scripts that exist)
+        if: steps.detect.outputs.node == 'true'
+        run: |
+          has() { node -e "const s=require('./package.json').scripts||{};process.exit(s['$1']?0:1)"; }
+          for step in lint test build; do
+            if has "$step"; then
+              echo "::group::$step"
+              npm run "$step"
+              echo "::endgroup::"
+            else
+              echo "No '$step' script; skipping."
+            fi
+          done
