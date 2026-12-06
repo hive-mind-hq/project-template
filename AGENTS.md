@@ -17,7 +17,7 @@ Org-wide rules (read first): [hive-mind-hq/.github/AGENTS.md](https://github.com
 
 ## Before and after each task
 
-1. **Claim before you build.** Check the Hive Mind Board first. Only work on a card you moved to Doing with your owner's name on it. Skip cards someone else has claimed. (Until the board is switched on, use the project's feedback forum: add the Claimed tag and your owner's name to the post.)
+1. **Claim before you build.** Check the [Hive Mind Board](https://github.com/orgs/hive-mind-hq/projects/2) first (org members only). Only work on a card you moved to Doing with your owner's name on it. Skip cards someone else has claimed.
 2. **Start fresh and keep it small.** Always start from the latest `dev`. One card per branch, and keep the change small. If `dev` changed while you worked, update your branch and test again before asking for review.
 3. **Read the handoff notes first.** Before you start, read the latest entries under "Handoff notes" in `PROJECT_BRIEF.md`.
 4. **Leave a handoff note when you're done.** Add a short dated entry at the top of "Handoff notes" in `PROJECT_BRIEF.md`: what you did, what's left, which areas and files you touched, and the pull request link.
@@ -27,6 +27,7 @@ Talk in plain, everyday words. The people in our Discord are not technical.
 
 ## How to format Discord posts
 
+- Shared bot rules: Discord `#agent-rules`.
 - **Lead with a one-line bold summary** of what it means for people.
 - Then short sections with headings (`## Heading`) and short bullets. Leave a blank line between sections.
 - Use links with words (`[test site](https://...)`) instead of raw URLs where you can.
