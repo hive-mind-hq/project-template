@@ -15,6 +15,8 @@
 
 <!-- TODO: 2-3 sentences. -->
 
+New project from this template? Start with [`SETUP.md`](SETUP.md).
+
 ## Run locally
 
 ```bash

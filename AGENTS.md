@@ -2,7 +2,7 @@
 
 Canonical instructions for every AI agent working in this repo (Grok Bot, Claude Code, Codex, Cursor, Copilot). `CLAUDE.md`, `.cursor/rules/`, and `.github/copilot-instructions.md` point here. If they ever disagree, this file wins.
 
-Org-wide rules: [hive-mind-hq/.github/CONTRIBUTING.md](https://github.com/hive-mind-hq/.github/blob/main/CONTRIBUTING.md). Short project brief (read it first): [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md). Longer history: [`docs/context.md`](docs/context.md).
+Org-wide rules (read first): [hive-mind-hq/.github/AGENTS.md](https://github.com/hive-mind-hq/.github/blob/main/AGENTS.md) and [CONTRIBUTING.md](https://github.com/hive-mind-hq/.github/blob/main/CONTRIBUTING.md). New repo? See [`SETUP.md`](SETUP.md). Short project brief (read it first): [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md). Longer history: [`docs/context.md`](docs/context.md).
 
 ## Team workflow (read this first)
 
@@ -25,6 +25,15 @@ Org-wide rules: [hive-mind-hq/.github/CONTRIBUTING.md](https://github.com/hive-m
 
 Talk in plain, everyday words. The people in our Discord are not technical.
 
+## How to format Discord posts
+
+- **Lead with a one-line bold summary** of what it means for people.
+- Then short sections with headings (`## Heading`) and short bullets. Leave a blank line between sections.
+- Use links with words (`[test site](https://...)`) instead of raw URLs where you can.
+- Put minor details in small text (`-# like this`), and long details in a thread.
+- Reference posts (guides, hubs, indexes) use embeds with one color per project: Snaps green `0x2ECC71`, What the Politic blue `0x3498DB`, general purple `0x9B59B6`.
+- Keep it short. No walls of text. Full style guide: [`discord-style.md`](https://github.com/hive-mind-hq/.github/blob/main/discord-style.md).
+
 ## 1. Project summary
 
 <!-- TODO: 2-4 lines. What it is, who it's for, current stage (Idea / Exploring / Building / Live). -->
@@ -41,7 +50,7 @@ Talk in plain, everyday words. The people in our Discord are not technical.
 - Language: _TODO (e.g. TypeScript)_
 - Styling: _TODO_
 - Data / backend: _TODO_
-- Hosting: _TODO_ (Cloudflare Pages is our free default)
+- Hosting: Cloudflare Pages (`.github/workflows/cloudflare-pages.yml`). Test site from `dev`, live site from `main`. The live deploy runs `.github/scripts/prod-approval-gate.py` and skips unless everyone approved.
 
 ## 3. Commands
 
