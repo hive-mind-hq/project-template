@@ -1,6 +1,6 @@
 # Setup (after "Use this template")
 
-1. **Branches:** create `dev` from `main` and make `dev` the default branch.
+1. **Branches:** create `dev` from `main` and make `dev` the default branch. After that: every feature is a short branch off `dev` (for example `feat/<name>`); pull the latest `dev` in before opening a PR; open the PR into `dev`; `dev` must always work; `main` (live) only gets `dev` when everyone is happy. Keep branches small and merge within a few days. Each branch gets its own preview link.
 2. **Deploy settings:** in `.github/workflows/cloudflare-pages.yml`, set `PROJECT_NAME`, `OUTPUT_DIR` and (optional) `APP_TITLE`.
 3. **Secrets** (repo Settings > Secrets and variables > Actions):
    - `CLOUDFLARE_API_TOKEN`: a token with Account > Cloudflare Pages > Edit

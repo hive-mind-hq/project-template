@@ -2,8 +2,6 @@
 
 Read the org rulebook first and follow it: [Hive Mind rulebook](https://github.com/hive-mind-hq/.github/blob/main/AGENTS.md). If anything conflicts, the rulebook wins.
 
-Until [.github PR #4](https://github.com/hive-mind-hq/.github/pull/4) is merged, the rulebook is here: [AGENTS.md on the PR branch](https://github.com/hive-mind-hq/.github/blob/docs/team-workflow/AGENTS.md).
-
 This file is only the project-specific rules for a new repo started from this template. New repo? See [`SETUP.md`](SETUP.md). Start with [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md). Longer history: [`docs/context.md`](docs/context.md). `CLAUDE.md`, `.cursor/rules/`, and `.github/copilot-instructions.md` point here for project-only rules.
 
 ## 1. Project summary
@@ -41,9 +39,17 @@ npm run build      # production build
 2. Check `docs/decisions/` for settled choices. Don't reopen them without new evidence.
 3. `git fetch && git checkout dev && git pull`, then branch: `git checkout -b feat/<short-name>` (or `fix/`, `chore/`).
 
-## 5. This repo's branch habits
+## 5. Branch flow
 
-- `hotfix/*` branches come off `main`. Feature PRs: squash-merge. Releases and hotfixes into `main`: merge commit.
+- Build every feature on your own short branch made from `dev` (for example `feat/<name>` or `feature/<name>`; also `fix/`, `chore/`, `docs/`).
+- Pull the latest `dev` in before you open a pull request.
+- Open the pull request **into `dev`**.
+- `dev` must always work. That's the test site.
+- `main` (the live site) only gets `dev` when everyone is happy.
+- Keep branches small and merge within a few days.
+- Each branch gets its own preview link for testing.
+
+This repo also: `hotfix/*` branches come off `main`. Feature PRs: squash-merge. Releases and hotfixes into `main`: merge commit.
 - PR title uses a Conventional Commit prefix (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `ci:`). Fill in the PR template and link the issue (`Closes #n`).
 
 ## 6. Coding conventions
