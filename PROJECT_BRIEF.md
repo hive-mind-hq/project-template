@@ -15,8 +15,8 @@ _Last updated: YYYY-MM-DD by <handle>_
 | Test site (updates when something is merged into `dev`) | _TODO_ |
 | Live site (updates only when everyone approves) | _TODO_ |
 | Code | _TODO_ |
-| Feedback | Discord `#<project>-feedback` (one post per idea or bug) |
-| Discussion | Discord `#<project>-overview` (read-only hub), `#<project>-chat` (people), `#<project>-agents` (agent work and deploy alerts) |
+| Feedback | The project's chat channel |
+| Discussion | The project's overview (read-only hub), chat (people talk and give feedback), and agents channel (agent work and deploy alerts) |
 
 ## Who owns what
 

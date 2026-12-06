@@ -9,7 +9,7 @@
 | Test site (updates when a change is merged into `dev`) | _TODO_ |
 | Live site (updates only when everyone approves) | _TODO_ |
 | Project brief (start here) | [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) |
-| Feedback | Discord `#<project>-feedback` or GitHub Issues |
+| Feedback | The project's chat channel, or GitHub Issues |
 
 ## What it is
 

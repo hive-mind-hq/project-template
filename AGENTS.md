@@ -10,7 +10,7 @@ This file is only the project-specific rules for a new repo started from this te
 - **What:** _TODO_
 - **Live (production, `main`):** _TODO link_
 - **Staging (dev build, `dev`):** _TODO link_
-- **Feedback:** Discord `#<project>-feedback` or GitHub Issues
+- **Feedback:** the project's chat channel, or GitHub Issues
 
 ## 2. Stack
 
