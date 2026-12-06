@@ -1,20 +1,11 @@
-# Changelog
+# What's new
 
-All notable changes to this project are documented here.
-Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
+A plain-English list of what changed, newest first. Each time the test site goes live (after everyone approves), the release gets the next number (`v0.1`, `v0.2`, ...) and a git tag with that number. Write a few short lines anyone can understand, like "Added a search box."
 
-## [Unreleased]
+## Not live yet (on the test site)
 
-### Added
+- _Nothing yet._
 
-### Changed
-
-### Fixed
-
-### Removed
-
-<!-- Release example:
-## [0.1.0] - YYYY-MM-DD
-### Added
-- First staging build
--->
+<!-- When releasing, rename the section above to the next number and date, for example:
+## v0.1 (YYYY-MM-DD)
+and start a new empty "Not live yet" section above it. Then tag the release commit v0.1. -->

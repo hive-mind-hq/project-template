@@ -1,0 +1,227 @@
+name: Deploy to Cloudflare Pages
+
+# dev    -> https://dev.<project>.pages.dev   (stable preview alias)
+# main   -> https://<project>.pages.dev       (production)
+# PRs    -> https://<branch>.<project>.pages.dev (preview, same-repo PRs only)
+#
+# Production gate: a push to main only deploys if it came from a merged pull request that
+# everyone (qchay, bobbyfeeno, swervehtx, except the PR author) approved. Otherwise the deploy is
+# skipped (job succeeds, summary explains) and a heads-up goes to Discord (the project's agents channel).
+# dev and PR preview deploys are not gated. See .github/scripts/prod-approval-gate.py.
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+# TODO when you copy this template: set these three.
+env:
+  PROJECT_NAME: my-project   # Cloudflare Pages project name -> https://my-project.pages.dev
+  OUTPUT_DIR: dist           # folder that gets published (for example dist, build, public or app)
+  APP_TITLE: ''              # optional: the page <title>; if set, the deploy checks the site shows it
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Never run with secrets for PRs from forks.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Production only (push to main). Sets allowed=true/false. Fails closed if GitHub can't be read.
+      - name: Production approval gate
+        id: gate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_DEPLOYS_WEBHOOK: ${{ secrets.DISCORD_DEPLOYS_WEBHOOK }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 .github/scripts/prod-approval-gate.py check
+
+      - name: Check Cloudflare secrets
+        id: guard
+        if: steps.gate.outputs.allowed != 'false'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare secrets are not set; skipping deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Build (only if package.json has a build script)
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          if [ -f package.json ] && node -e "process.exit((require('./package.json').scripts||{}).build?0:1)"; then
+            if [ -f package-lock.json ]; then npm ci; else npm install; fi
+            npm run build
+          else
+            echo "No build script; publishing $OUTPUT_DIR as is."
+          fi
+
+      - name: Create Pages project if missing
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          python3 <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+
+          # Do not print the token or account id, and do not enable shell xtrace.
+          account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+          token = os.environ["CLOUDFLARE_API_TOKEN"]
+          preferred = os.environ["PROJECT_NAME"]
+          candidates = [preferred, f"{preferred}-hive", f"hive-mind-{preferred}"]
+
+          def req(method, path, body=None):
+              url = f"https://api.cloudflare.com/client/v4{path}"
+              data = None if body is None else json.dumps(body).encode()
+              request = urllib.request.Request(
+                  url,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Content-Type": "application/json",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as resp:
+                      return json.load(resp)
+              except urllib.error.HTTPError as exc:
+                  raw = exc.read().decode("utf-8", "replace")
+                  try:
+                      return json.loads(raw)
+                  except json.JSONDecodeError:
+                      print(f"HTTP {exc.code} from the Pages API: {raw[:500]}", file=sys.stderr)
+                      sys.exit(1)
+
+          listed = req("GET", f"/accounts/{account}/pages/projects")
+          if not listed.get("success"):
+              print("Could not list Pages projects. Check that the API token has Account > Cloudflare Pages > Edit.")
+              print(json.dumps(listed.get("errors") or listed, indent=2))
+              sys.exit(1)
+
+          names = [p["name"] for p in listed.get("result") or []]
+          print("Existing Pages projects:", ", ".join(names) or "(none)")
+
+          chosen = next((name for name in candidates if name in names), None)
+          if chosen is None:
+              for name in candidates:
+                  created = req(
+                      "POST",
+                      f"/accounts/{account}/pages/projects",
+                      {"name": name, "production_branch": "main"},
+                  )
+                  if created.get("success"):
+                      result = created.get("result") or {}
+                      subdomain = result.get("subdomain") or f"{name}.pages.dev"
+                      print(f"Created Pages project {name} ({subdomain})")
+                      chosen = name
+                      break
+                  print(f"Could not create project name {name}: {json.dumps(created.get('errors') or created)}")
+
+          if not chosen:
+              print(
+                  "Failed to create a Pages project. "
+                  "If this is error 8000000, the name may already be taken or reserved, "
+                  "or Pages may need to be opened once in the Cloudflare dashboard (Workers & Pages)."
+              )
+              sys.exit(1)
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write(f"PROJECT_NAME={chosen}\n")
+          print(f"Using Pages project: {chosen}")
+          PY
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 pages deploy "$OUTPUT_DIR" --project-name="$PROJECT_NAME" --branch="$BRANCH" --commit-dirty=true | tee deploy.log
+
+      - name: Verify live URL
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          urls="$(grep -Eo 'https://[A-Za-z0-9.-]+\.pages\.dev' deploy.log | sort -u || true)"
+          echo "URLs from wrangler:"
+          if [ -n "$urls" ]; then
+            printf '%s\n' "$urls"
+          else
+            echo "(none printed)"
+            echo "No Pages URL in wrangler output"
+            exit 1
+          fi
+          # Use wrangler's alias when present (branch slashes are sanitized and names may be truncated).
+          app_url=""
+          hash_url=""
+          while IFS= read -r u; do
+            host="${u#https://}"
+            label="${host%%.*}"
+            if [[ "$label" =~ ^[0-9a-f]{8}$ ]]; then
+              hash_url="$u"
+            else
+              app_url="$u"
+            fi
+          done <<< "$urls"
+          app_url="${app_url:-$hash_url}"
+          prod_url="https://${PROJECT_NAME}.pages.dev"
+          check() {
+            local url="$1" label="$2" require_app="$3"
+            echo "::group::${label}: ${url}"
+            code="$(curl -sS -L --max-time 30 -o /tmp/cf-page.html -w '%{http_code}' -A 'Mozilla/5.0' "$url" || true)"
+            echo "HTTP ${code}"
+            if [ -f /tmp/cf-page.html ]; then
+              python3 -c "from pathlib import Path; print(Path('/tmp/cf-page.html').read_text(encoding='utf-8', errors='replace')[:400].replace(chr(10), ' '))"
+            fi
+            echo "::endgroup::"
+            if [ "$require_app" = "yes" ]; then
+              [ "$code" = "200" ] || { echo "${label} did not return 200"; exit 1; }
+              if [ -n "$APP_TITLE" ]; then
+                grep -q "<title>${APP_TITLE}</title>" /tmp/cf-page.html || {
+                  echo "${label} response was missing the app title"
+                  exit 1
+                }
+              fi
+              echo "${label} is up"
+            fi
+          }
+          check "$app_url" "deployed app" yes
+          if [ "$BRANCH" != "main" ]; then
+            check "$prod_url" "production (may be empty until the first release)" no
+          fi
+          {
+            echo "### Cloudflare Pages deploy"
+            echo "Project: \`$PROJECT_NAME\`"
+            echo "Branch: \`$BRANCH\`"
+            echo "- App URL: $app_url"
+            echo "- Production: $prod_url"
+            echo "Wrangler URLs:"
+            printf '%s\n' "$urls" | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tell Discord the live site was updated
+        if: steps.gate.outputs.allowed == 'true' && steps.guard.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          DISCORD_DEPLOYS_WEBHOOK: ${{ secrets.DISCORD_DEPLOYS_WEBHOOK }}
+        run: python3 .github/scripts/prod-approval-gate.py notify-success
