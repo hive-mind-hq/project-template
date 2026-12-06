@@ -20,7 +20,8 @@ Preview: <!-- link -->
 - [ ] No secrets in the diff
 - [ ] Works on the preview link, and someone else clicked through it
 - [ ] One other person approved (PRs into `dev`)
-- [ ] `PROJECT_BRIEF.md` updated (status, decisions, what's next)
+- [ ] `PROJECT_BRIEF.md` updated, with a handoff note (what was done, what's left, areas and files touched, this PR link)
+- [ ] Branch is up to date with the latest `dev` and re-tested
 
 For a release into `main`:
 

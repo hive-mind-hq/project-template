@@ -12,8 +12,16 @@ Org-wide rules: [hive-mind-hq/.github/CONTRIBUTING.md](https://github.com/hive-m
 4. **Going live needs everyone.** All members (except whoever opened it) approve the pull request from `dev` into `main`.
 5. **Releases get a number.** Each live update is tagged `v0.1`, `v0.2`, and so on, with a few plain lines in [`CHANGELOG.md`](CHANGELOG.md). Someone runs [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) on the test site first.
 6. **"Done" means all three:** it works on the preview link, someone else clicked through it, and `PROJECT_BRIEF.md` is updated.
-7. **Update the brief when you finish.**
+7. **Update the brief when you finish,** with a handoff note (see below).
 8. **In Discord:** do your work in `#<project>-agents`. In the main project chat, only reply when a person asks, and reply in a thread. Start every post with a one-line plain summary. Don't reply to other bots unless a person asks.
+
+## Before and after each task
+
+1. **Claim before you build.** Check the Hive Mind Board first. Only work on a card you moved to Doing with your owner's name on it. Skip cards someone else has claimed. (Until the board is switched on, use the project's feedback forum: add the Claimed tag and your owner's name to the post.)
+2. **Start fresh and keep it small.** Always start from the latest `dev`. One card per branch, and keep the change small. If `dev` changed while you worked, update your branch and test again before asking for review.
+3. **Read the handoff notes first.** Before you start, read the latest entries under "Handoff notes" in `PROJECT_BRIEF.md`.
+4. **Leave a handoff note when you're done.** Add a short dated entry at the top of "Handoff notes" in `PROJECT_BRIEF.md`: what you did, what's left, which areas and files you touched, and the pull request link.
+5. **Unattended or overnight work stays a pull request.** Leave it open with its preview link. Never merge it without a person's approval.
 
 Talk in plain, everyday words. The people in our Discord are not technical.
 

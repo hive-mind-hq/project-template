@@ -42,3 +42,9 @@ Newest first. Add a line when the group agrees on something. Big decisions also 
 ## Open questions
 
 - _TODO_
+
+## Handoff notes
+
+Newest first. Read the latest few before you start. When you finish a task, add one entry: date, who (handle and agent), what was done, what's left, areas and files touched, and the pull request link. Keep each entry to a few lines.
+
+- **YYYY-MM-DD, <handle> (<agent>):** What was done. What's left. Areas/files touched. PR: <link>
