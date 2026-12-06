@@ -1,0 +1,44 @@
+# <Project name>: project brief
+
+The short, shared page every person and agent reads before working on this project. Keep it short and current. If you change something, update this page in the same pull request.
+
+_Last updated: YYYY-MM-DD by <handle>_
+
+## The goal
+
+<!-- TODO: 2-3 plain sentences. What is it, and who is it for? -->
+
+## Links
+
+| What | Link |
+|---|---|
+| Test site (updates when something is merged into `dev`) | _TODO_ |
+| Live site (updates only when everyone approves) | _TODO_ |
+| Code | _TODO_ |
+| Feedback | Discord `#<project>-feedback` (one post per idea or bug) |
+| Discussion | Discord `#<project>` (people), `#<project>-agents` (agent work), `#<project>-deploys` (automatic alerts) |
+
+## Who owns what
+
+| Area | Owner |
+|---|---|
+| Product direction and priorities | _TODO_ |
+| Tech lead, code review, hosting | _TODO_ |
+| Ideas, feedback, and approving live updates | All of us |
+
+## Where things stand
+
+- **Stage:** Idea / Exploring / Building / Live
+- **Up next:** _TODO_
+
+## Decisions log
+
+Newest first. Add a line when the group agrees on something. Big decisions also get a note in `docs/decisions/`.
+
+| Date | Decision | Who |
+|---|---|---|
+| YYYY-MM-DD | _TODO_ | _handle_ |
+
+## Open questions
+
+- _TODO_

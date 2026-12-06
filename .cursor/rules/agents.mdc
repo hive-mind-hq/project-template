@@ -4,3 +4,4 @@ alwaysApply: true
 ---
 
 Follow the root `AGENTS.md`. It is the canonical agent guide for this repo. Read `docs/context.md` for current status, decisions, and open questions.
+Read `PROJECT_BRIEF.md` first (goal, status, decisions), and update it when you finish a task.
