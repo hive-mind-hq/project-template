@@ -6,7 +6,6 @@ _Last updated: YYYY-MM-DD by @handle_
 
 ## Status
 
-- **Stage:** Idea / Exploring / Building / Live / Killed
 - **Now:** _TODO: what is being worked on_
 - **Next:** _TODO_
 - **Blocked:** _none_
