@@ -6,9 +6,8 @@ This file is only the project-specific rules for a new repo started from this te
 
 ## 1. Project summary
 
-<!-- TODO: 2-4 lines. What it is, who it's for, current stage (Idea / Exploring / Building / Live). -->
+<!-- TODO: 2-4 lines. What it is, and who it's for. -->
 - **What:** _TODO_
-- **Stage:** _TODO_
 - **Live (production, `main`):** _TODO link_
 - **Staging (dev build, `dev`):** _TODO link_
 - **Feedback:** Discord `#<project>-feedback` or GitHub Issues
