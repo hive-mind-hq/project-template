@@ -6,7 +6,7 @@ name: Deploy to Cloudflare Pages
 #
 # Production gate: a push to main only deploys if it came from a merged pull request that
 # everyone (qchay, bobbyfeeno, swervehtx, except the PR author) approved. Otherwise the deploy is
-# skipped (job succeeds, summary explains) and a heads-up goes to Discord (the project's deploys channel).
+# skipped (job succeeds, summary explains) and a heads-up goes to Discord (the project's agents channel).
 # dev and PR preview deploys are not gated. See .github/scripts/prod-approval-gate.py.
 
 on:

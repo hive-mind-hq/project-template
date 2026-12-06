@@ -17,7 +17,7 @@ _Last updated: YYYY-MM-DD by <handle>_
 | Code | _TODO_ |
 | Board | [Hive Mind Board](https://github.com/orgs/hive-mind-hq/projects/2) (org members only) |
 | Feedback | Discord `#<project>-feedback` (one post per idea or bug) |
-| Discussion | Discord `#<project>` (people), `#<project>-agents` (agent work), `#<project>-deploys` (automatic alerts) |
+| Discussion | Discord `#<project>-overview` (read-only hub), `#<project>-chat` (people), `#<project>-agents` (agent work and deploy alerts) |
 
 ## Who owns what
 

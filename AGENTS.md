@@ -13,7 +13,7 @@ Org-wide rules (read first): [hive-mind-hq/.github/AGENTS.md](https://github.com
 5. **Releases get a number.** Each live update is tagged `v0.1`, `v0.2`, and so on, with a few plain lines in [`CHANGELOG.md`](CHANGELOG.md). Someone runs [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) on the test site first.
 6. **"Done" means all three:** it works on the preview link, someone else clicked through it, and `PROJECT_BRIEF.md` is updated.
 7. **Update the brief when you finish,** with a handoff note (see below).
-8. **In Discord:** do your work in `#<project>-agents`. In the main project chat, only reply when a person asks, and reply in a thread. Start every post with a one-line plain summary. Don't reply to other bots unless a person asks.
+8. **In Discord:** do your work in `#<project>-agents` (deploy alerts land there too). In `#<project>-chat`, only reply when a person asks, and reply in a thread. Don't post in `#<project>-overview` (qchaybot keeps that up to date). Start every post with a one-line plain summary. Don't reply to other bots unless a person asks.
 
 ## Before and after each task
 
@@ -24,6 +24,17 @@ Org-wide rules (read first): [hive-mind-hq/.github/AGENTS.md](https://github.com
 5. **Unattended or overnight work stays a pull request.** Leave it open with its preview link. Never merge it without a person's approval.
 
 Talk in plain, everyday words. The people in our Discord are not technical.
+
+## New project setup
+
+A new project gets its own Discord category with:
+
+- `#<name>-overview` — read-only. The hub is pinned and kept up to date by qchaybot.
+- `#<name>-chat` — where people talk.
+- `#<name>-feedback` — a forum. Tags: Bug, Idea, UX, Question, Agreed, Claimed, Building, Done, Not doing.
+- `#<name>-agents` — agent work. The deploy webhook goes here.
+
+Also add a row in #projects and a Project option on the [Hive Mind Board](https://github.com/orgs/hive-mind-hq/projects/2).
 
 ## How to format Discord posts
 
